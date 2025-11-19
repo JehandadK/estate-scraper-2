@@ -1,0 +1,53 @@
+{
+  "name": "estate-scraper-backend",
+  "version": "1.0.0",
+  "description": "Estate scraper backend API with Puppeteer scraping capabilities",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "scrape": "node src/services/scraper/index.js",
+    "scrape:dev": "nodemon src/services/scraper/index.js",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.55.1",
+    "axios": "^1.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "joi": "^17.9.2",
+    "lodash": "^4.17.21",
+    "mongoose": "^7.5.0",
+    "morgan": "^1.10.0",
+    "node-cache": "^5.1.2",
+    "node-cron": "^3.0.2",
+    "playwright": "^1.55.1",
+    "puppeteer": "^21.1.1",
+    "winston": "^3.10.0"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.22.15",
+    "eslint": "^8.47.0",
+    "jest": "^29.6.2",
+    "nodemon": "^3.0.1",
+    "supertest": "^6.3.3"
+  },
+  "keywords": [
+    "estate",
+    "scraper",
+    "puppeteer",
+    "mongodb",
+    "nodejs",
+    "api"
+  ],
+  "author": "Estate Scraper Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

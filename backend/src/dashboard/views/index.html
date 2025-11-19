@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estate Scraper Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/dashboard/css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-home"></i> Estate Scraper Dashboard</h1>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn btn-primary">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                    <div class="status-indicator" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        <span>Connected</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalProperties">0</h3>
+                        <p>Total Properties</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="activeSessions">0</h3>
+                        <p>Active Sessions</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="completedSessions">0</h3>
+                        <p>Completed Today</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="failedSessions">0</h3>
+                        <p>Failed Sessions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Job Control Panel -->
+            <section class="control-panel">
+                <div class="panel-header">
+                    <h2>Job Control Panel</h2>
+                    <button id="createJobBtn" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Create New Job
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button id="startDefaultJobsBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Default Jobs
+                    </button>
+                    <button id="stopAllJobsBtn" class="btn btn-warning">
+                        <i class="fas fa-stop"></i> Stop All Jobs
+                    </button>
+                    <button id="testConnectionBtn" class="btn btn-info">
+                        <i class="fas fa-satellite-dish"></i> Test Connections
+                    </button>
+                </div>
+
+                <!-- Default Jobs -->
+                <div class="default-jobs">
+                    <h3>Default Jobs</h3>
+                    <div class="job-grid" id="defaultJobs">
+                        <!-- Default jobs will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Sessions -->
+            <section class="sessions-panel">
+                <div class="panel-header">
+                    <h2>Active Sessions</h2>
+                    <div class="session-controls">
+                        <select id="sessionFilter">
+                            <option value="all">All Sessions</option>
+                            <option value="running">Running</option>
+                            <option value="queued">Queued</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sessions-list" id="sessionsList">
+                    <!-- Sessions will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Logs Panel -->
+            <section class="logs-panel">
+                <div class="panel-header">
+                    <h2>Real-time Logs</h2>
+                    <div class="log-controls">
+                        <button id="clearLogsBtn" class="btn btn-sm">Clear</button>
+                        <button id="toggleAutoScrollBtn" class="btn btn-sm">
+                            <i class="fas fa-arrows-alt-v"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="logs-container" id="logsContainer">
+                    <!-- Logs will be displayed here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create Job Modal -->
+    <div class="modal" id="createJobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Scraping Job</h3>
+                <button class="modal-close close-modal-btn">&times;</button>
+            </div>
+            <form id="createJobForm">
+                <div class="form-group">
+                    <label for="jobName">Job Name</label>
+                    <input type="text" id="jobName" name="jobName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <select id="website" name="website">
+                        <option value="nifty">Nifty (myhome.nifty.com)</option>
+                        <option value="custom">Custom URL</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="propertyType">Property Type</label>
+                    <select id="propertyType" name="propertyType">
+                        <option value="land">Land (土地)</option>
+                        <option value="house_new">New House (新築戸建)</option>
+                        <option value="house_old">Old House (中古戸建)</option>
+                        <option value="apartment_new">New Apartment (新築マンション)</option>
+                        <option value="apartment_old">Old Apartment (中古マンション)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City/Area</label>
+                    <input type="text" id="city" name="city" placeholder="e.g., Toda, Saitama">
+                </div>
+
+                <div class="form-group" id="customUrlGroup" style="display: none;">
+                    <label for="customUrl">Custom URL</label>
+                    <input type="url" id="customUrl" name="customUrl" placeholder="https://example.com/listings">
+                </div>
+
+                <div class="form-group">
+                    <label for="parserType">Parser Type</label>
+                    <select id="parserType" name="parserType">
+                        <option value="ScrapeList">Scrape List Pages</option>
+                        <option value="ScrapeDetail">Scrape Detail Pages</option>
+                        <option value="ScrapeAll">Scrape All (List + Details)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxPages">Max Pages (0 = unlimited)</label>
+                    <input type="number" id="maxPages" name="maxPages" value="10" min="0">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelJobBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Session Details Modal -->
+    <div class="modal" id="sessionModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Session Details</h3>
+                <button class="modal-close close-modal-btn">&times;</button>
+            </div>
+            <div id="sessionDetails">
+                <!-- Session details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/dashboard/js/dashboard.js"></script>
+</body>
+</html>
