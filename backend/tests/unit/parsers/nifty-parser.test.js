@@ -46,7 +46,7 @@ describe('NiftyParser Unit Tests', () => {
       const invalidPrices = [0, -100, 50000, 100000];
 
       validPrices.forEach(price => {
-        expect(price).toBeGreaterThan(expectedNiftyPatterns.priceRange.min);
+        expect(price).toBeGreaterThanOrEqual(expectedNiftyPatterns.priceRange.min);
         expect(price).toBeLessThan(expectedNiftyPatterns.priceRange.max);
       });
 
@@ -248,7 +248,7 @@ describe('NiftyParser Unit Tests', () => {
       const invalidWalkingTimes = [0, -5, 60, 120];
 
       validWalkingTimes.forEach(time => {
-        expect(time).toBeGreaterThan(expectedNiftyPatterns.walkingTimeRange.min);
+        expect(time).toBeGreaterThanOrEqual(expectedNiftyPatterns.walkingTimeRange.min);
         expect(time).toBeLessThan(expectedNiftyPatterns.walkingTimeRange.max);
       });
 

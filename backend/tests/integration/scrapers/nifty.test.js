@@ -371,7 +371,7 @@ describe('Nifty Parser Data Transformation', () => {
       ];
 
       testCases.forEach(({ input, expected }) => {
-        const result = parser.parsePrice ? parser.parsePrice(input) : null;
+        const result = parser.parsePrice ? parser.parsePrice(input) : (parser.extractPrice ? parser.extractPrice(input) : null);
         if (expected === null) {
           expect(result).toBeNull();
         } else {
@@ -393,8 +393,8 @@ describe('Nifty Parser Data Transformation', () => {
       ];
 
       testCases.forEach(({ input, expectedM2, expectedTsubo }) => {
-        if (parser.parseArea) {
-          const result = parser.parseArea(input);
+        if (parser.parseArea || parser.extractArea) {
+          const result = parser.parseArea ? parser.parseArea(input) : parser.extractArea(input);
           if (expectedM2) {
             expect(result.squareMeters).toBeCloseTo(expectedM2, 1);
           }
@@ -430,8 +430,8 @@ describe('Nifty Parser Data Transformation', () => {
       ];
 
       testCases.forEach(({ input, expected }) => {
-        if (parser.parseLocation) {
-          const result = parser.parseLocation(input);
+        if (parser.parseLocation || parser.extractLocation) {
+          const result = parser.parseLocation ? parser.parseLocation(input) : parser.extractLocation(input);
           expect(result.prefecture).toBe(expected.prefecture);
           expect(result.city).toBe(expected.city);
           if (expected.district) {
